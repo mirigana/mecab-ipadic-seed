@@ -21,7 +21,7 @@ module.exports = class IPADic {
     const allFiles = fs.readdirSync(this.dictBase);
     const filter = seedFilter || ((filename) => /\.csv$/.test(filename));
 
-    const readers = filter(allFiles)
+    const readers = allFiles.filter(filter)
       .map((filename) => new DictionaryReader(this.dictBase, filename));
     this.tokenInfoDictionaries = new SequentialDictionariesReader(readers);
   }
